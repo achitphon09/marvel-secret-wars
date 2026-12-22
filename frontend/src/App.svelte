@@ -1,7 +1,7 @@
 <script>
     import { onMount } from "svelte";
 
-    const API_BASE = import.meta.env.VITE_API_URL || '';
+    const API_BASE = import.meta.env.VITE_API_URL || "";
     const STORAGE_KEY = "secret_wars_watched";
 
     let items = $state([]);
@@ -224,12 +224,32 @@
                                 <button
                                     type="button"
                                     onclick={() => toggleWatched(item.id)}
-                                    class="mt-3 cursor-pointer text-xs transition
-                  {watched
-                                        ? 'text-zinc-500 hover:text-zinc-300'
-                                        : 'text-zinc-300 hover:text-white'}"
+                                    aria-pressed={watched}
+                                    class="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 active:scale-[0.97]
+  {watched
+                                        ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:border-emerald-300/55 hover:bg-emerald-500/25'
+                                        : 'border-white/25 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.25)] hover:border-amber-300/60 hover:bg-amber-400/15 hover:text-amber-100'}"
                                 >
-                                    {watched ? "Watched" : "Mark as watched"}
+                                    {#if watched}
+                                        <svg
+                                            class="h-3.5 w-3.5 text-emerald-300"
+                                            viewBox="0 0 20 20"
+                                            fill="currentColor"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.415 0l-3.5-3.5a1 1 0 011.414-1.42l2.793 2.793 6.793-6.793a1 1 0 011.415 0z"
+                                                clip-rule="evenodd"
+                                            />
+                                        </svg>
+                                        <span>Watched</span>
+                                    {:else}
+                                        <span
+                                            class="h-1.5 w-1.5 rounded-full bg-amber-300"
+                                        ></span>
+                                        <span>Mark as watched</span>
+                                    {/if}
                                 </button>
                             </div>
                         </div>
@@ -311,14 +331,29 @@
                                                 type="button"
                                                 onclick={() =>
                                                     toggleWatched(item.id)}
-                                                class="mt-3 cursor-pointer text-xs transition
-                        {watched
-                                                    ? 'text-zinc-500 hover:text-zinc-300'
-                                                    : 'text-zinc-300 hover:text-white'}"
+                                                aria-pressed={watched}
+                                                class="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 active:scale-[0.97]
+                                            {watched
+                                                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:border-emerald-300/55 hover:bg-emerald-500/25'
+                                                    : 'border-white/25 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.25)] hover:border-amber-300/60 hover:bg-amber-400/15 hover:text-amber-100'}"
                                             >
-                                                {watched
-                                                    ? "Watched"
-                                                    : "Mark as watched"}
+                                                {#if watched}
+                                                    <svg
+                                                        class="h-3.5 w-3.5 text-emerald-300"
+                                                        viewBox="0 0 20 20"
+                                                        fill="currentColor"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path
+                                                            fill-rule="evenodd"
+                                                            d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.415 0l-3.5-3.5a1 1 0 011.414-1.42l2.793 2.793 6.793-6.793a1 1 0 011.415 0z"
+                                                            clip-rule="evenodd"
+                                                        />
+                                                    </svg>
+                                                    <span>Watched</span>
+                                                {:else}
+                                                    <span>Mark as watched</span>
+                                                {/if}
                                             </button>
                                         </div>
                                     </div>
@@ -370,14 +405,29 @@
                                                 type="button"
                                                 onclick={() =>
                                                     toggleWatched(item.id)}
-                                                class="mt-3 cursor-pointer text-xs transition
-                        {watched
-                                                    ? 'text-zinc-500 hover:text-zinc-300'
-                                                    : 'text-zinc-300 hover:text-white'}"
+                                                aria-pressed={watched}
+                                                class="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all duration-200 active:scale-[0.97]
+                                            {watched
+                                                    ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] hover:border-emerald-300/55 hover:bg-emerald-500/25'
+                                                    : 'border-white/25 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(0,0,0,0.25)] hover:border-amber-300/60 hover:bg-amber-400/15 hover:text-amber-100'}"
                                             >
-                                                {watched
-                                                    ? "Watched"
-                                                    : "Mark as watched"}
+                                                {#if watched}
+                                                    <svg
+                                                        class="h-3.5 w-3.5 text-emerald-300"
+                                                        viewBox="0 0 20 20"
+                                                        fill="currentColor"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <path
+                                                            fill-rule="evenodd"
+                                                            d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.415 0l-3.5-3.5a1 1 0 011.414-1.42l2.793 2.793 6.793-6.793a1 1 0 011.415 0z"
+                                                            clip-rule="evenodd"
+                                                        />
+                                                    </svg>
+                                                    <span>Watched</span>
+                                                {:else}
+                                                    <span>Mark as watched</span>
+                                                {/if}
                                             </button>
                                         </div>
                                     </div>
