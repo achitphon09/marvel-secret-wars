@@ -1,7 +1,7 @@
 <script>
     import { onMount } from "svelte";
 
-    const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:3001";
+    const API_BASE = import.meta.env.VITE_API_URL || '';
     const STORAGE_KEY = "secret_wars_watched";
 
     let items = $state([]);
